@@ -164,6 +164,7 @@ void	print_export_sorted(t_env *env_list);
 
 /* pwd.c */
 int		handle_pwd(void);
+void	save_current_dir(struct s_shell *shell, char *buf);
 
 /* unset.c */
 int		handle_unset(t_env **env_list, char **argv);

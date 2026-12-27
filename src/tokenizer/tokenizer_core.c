@@ -105,6 +105,10 @@ t_token	*parse_line_to_tokens(const char *str, t_shell *shell)
 	ctx.tokens = &tokens;
 	ctx.shell = shell;
 	if (!run_tokenization_loop(&ctx, &has_space))
+	{
+		ft_putstr_fd("minishell: syntax error: unclosed quote\n", 2);
+		shell->exit_status = 2;
 		return (clear_token_list(&tokens), NULL);
+	}
 	return (tokens);
 }

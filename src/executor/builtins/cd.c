@@ -36,8 +36,7 @@ int	handle_cd_home(t_shell *shell)
 	char	*home;
 	char	old_pwd[PATH_MAX];
 
-	if (!getcwd(old_pwd, sizeof(old_pwd)))
-		return (1);
+	save_current_dir(shell, old_pwd);
 	home = get_env_value(shell->env, "HOME");
 	if (!home || home[0] == '\0')
 	{
@@ -68,8 +67,7 @@ int	handle_cd_dash(t_shell *shell)
 		ft_putstr_fd("cd: OLDPWD not set\n", 2);
 		return (1);
 	}
-	if (!getcwd(old_pwd, sizeof(old_pwd)))
-		return (1);
+	save_current_dir(shell, old_pwd);
 	if (chdir(oldpwd) != 0)
 	{
 		perror("cd");
@@ -87,8 +85,7 @@ int	handle_cd_path(t_shell *shell, char *path)
 {
 	char	old_pwd[PATH_MAX];
 
-	if (!getcwd(old_pwd, sizeof(old_pwd)))
-		return (1);
+	save_current_dir(shell, old_pwd);
 	if (ft_strcmp(path, "-") == 0)
 		return (handle_cd_dash(shell));
 	if (ft_strcmp(path, "~") == 0)
