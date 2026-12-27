@@ -17,8 +17,8 @@
 ** working directory to standard output.
 ** 1. Use `getcwd(NULL, 0)` to dynamically allocate and retrieve
 **    the absolute path of the current directory.
-** 2. If `getcwd` returns NULL, call `exit_with_error` to print
-**    an error message and exit.
+** 2. If `getcwd` returns NULL (the directory was deleted), print
+**    an error message and return 1, without leaving the shell.
 ** 3. Print the current directory path followed by a newline.
 ** 4. Free the memory allocated by `getcwd`.
 ** 5. Return 0 to indicate successful execution.
@@ -29,8 +29,28 @@ int	handle_pwd(void)
 
 	cwd = getcwd(NULL, 0);
 	if (cwd == NULL)
-		exit_with_error("getcwd", NULL, 0, 1);
+	{
+		print_error("pwd");
+		return (1);
+	}
 	ft_printf("%s\n", cwd);
 	free(cwd);
 	return (0);
+}
+
+/*
+** Saves the current directory in `buf` (PATH_MAX bytes). When it
+** no longer exists, falls back to PWD, so that `cd` can still
+** leave a deleted directory.
+*/
+void	save_current_dir(t_shell *shell, char *buf)
+{
+	char	*pwd;
+
+	if (getcwd(buf, PATH_MAX))
+		return ;
+	buf[0] = '\0';
+	pwd = get_env_value(shell->env, "PWD");
+	if (pwd)
+		ft_strlcpy(buf, pwd, PATH_MAX);
 }
